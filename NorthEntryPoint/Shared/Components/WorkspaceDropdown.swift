@@ -28,19 +28,6 @@ struct WorkspaceDropdown: View {
                         Text(workspace.name)
                             .foregroundStyle(themeManager.textColor)
                             .font(.body)
-                        Spacer()
-                        // Delete button (only if not the last workspace)
-                        if workspaceManager.workspaces.count > 1 {
-                            Button {
-                                workspaceManager.deleteWorkspace(workspace)
-                            } label: {
-                                Image(systemName: "trash")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            .buttonStyle(.plain)
-                            .help("Delete workspace")
-                        }
                     }
                 }
             }
@@ -54,6 +41,20 @@ struct WorkspaceDropdown: View {
                 HStack {
                     Image(systemName: "plus.circle.fill")
                     Text("New workspace")
+                }
+            }
+
+            // Delete current workspace (only if not the last one)
+            if workspaceManager.workspaces.count > 1 {
+                Button(role: .destructive) {
+                    if let current = workspaceManager.currentWorkspace {
+                        workspaceManager.deleteWorkspace(current)
+                    }
+                } label: {
+                    HStack {
+                        Image(systemName: "trash")
+                        Text("Delete current workspace")
+                    }
                 }
             }
 
